@@ -176,12 +176,13 @@
   /* Add item */
   .add-item-form{
     display:flex;
-    gap:8px;
+    flex-direction:column;
+    gap:10px;
     margin-bottom:18px;
     background:var(--surface);
     border:1px solid var(--line);
-    border-radius:var(--radius-pill);
-    padding:5px 5px 5px 18px;
+    border-radius:var(--radius-lg);
+    padding:14px 16px;
     box-shadow:var(--shadow);
   }
   .add-item-form input{
@@ -195,6 +196,30 @@
     min-width:0;
   }
   .add-item-form input::placeholder{ color:var(--ink-faint); }
+  .add-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .price-wrap{
+    flex:1;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    min-width:0;
+    background:#F8F6FC;
+    border:1px solid var(--line);
+    border-radius:var(--radius-pill);
+    padding:7px 14px;
+  }
+  .price-wrap:focus-within{ border-color:var(--lav-strong); }
+  .currency{
+    font-size:0.82rem;
+    font-weight:800;
+    color:var(--ink-faint);
+    flex:0 0 auto;
+  }
+  .price-wrap input{ font-size:0.88rem; }
   .add-item-form button{
     border:none;
     background:var(--ink);
@@ -220,15 +245,23 @@
   }
   .item{
     display:flex;
-    align-items:center;
+    align-items:flex-start;
     gap:12px;
     background:var(--surface);
     border:1px solid var(--line);
     border-radius:var(--radius-md);
     padding:13px 14px;
   }
+  .item-main{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+  }
   .item-check{
     flex:0 0 auto;
+    margin-top:1px;
     width:24px; height:24px;
     border-radius:50%;
     border:2px solid var(--ink-faint);
@@ -249,7 +282,6 @@
   @keyframes pop{ 0%{transform:scale(0.7);} 60%{transform:scale(1.15);} 100%{transform:scale(1);} }
 
   .item-text{
-    flex:1;
     font-size:0.98rem;
     line-height:1.4;
     word-break:break-word;
@@ -259,6 +291,142 @@
     text-decoration:line-through;
     color:var(--ink-faint);
   }
+
+  /* Regra dos 30 dias */
+  .item-meta{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:7px;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    font-size:0.72rem;
+    font-weight:800;
+    letter-spacing:0.01em;
+    padding:3px 10px;
+    border-radius:var(--radius-pill);
+    white-space:nowrap;
+  }
+  .badge.wait-cold{    background:var(--rose-bg);  color:var(--rose-ink); }
+  .badge.wait-soon{    background:var(--peach-bg); color:var(--peach-ink); }
+  .badge.wait-free{    background:var(--mint-bg);  color:var(--mint-ink); }
+  .badge.wait-undated{ background:var(--sky-bg);   color:var(--sky-ink); }
+
+  .item-price{
+    font-size:0.74rem;
+    font-weight:800;
+    color:var(--ink);
+    background:#F4F1FA;
+    border:1px solid var(--line);
+    border-radius:var(--radius-pill);
+    padding:3px 10px;
+    cursor:pointer;
+    white-space:nowrap;
+    font-family:inherit;
+    transition:border-color .15s ease;
+  }
+  .item-price:hover{ border-color:var(--lav-strong); }
+  .item-price.empty{
+    background:transparent;
+    border:1px dashed var(--ink-faint);
+    color:var(--ink-faint);
+    font-weight:700;
+  }
+
+  .totals{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(94px, 1fr));
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .totals:empty{ display:none; }
+  .total-tile{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    padding:11px 12px;
+  }
+  .total-label{
+    display:block;
+    font-size:0.68rem;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--ink-faint);
+    margin-bottom:3px;
+  }
+  .total-value{
+    display:block;
+    font-size:1.02rem;
+    font-weight:800;
+    letter-spacing:-0.01em;
+  }
+  .tone-cold{ color:var(--rose-ink); }
+  .tone-free{ color:var(--mint-ink); }
+  .tone-done{ color:var(--ink-soft); }
+
+  .filter-row{
+    display:inline-flex;
+    gap:4px;
+    padding:4px;
+    margin-bottom:12px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-pill);
+  }
+  .filter-btn{
+    border:none;
+    background:transparent;
+    color:var(--ink-soft);
+    font-family:inherit;
+    font-weight:700;
+    font-size:0.8rem;
+    padding:6px 14px;
+    border-radius:var(--radius-pill);
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+  }
+  .filter-btn:hover{ color:var(--ink); }
+  .filter-btn[aria-pressed="true"]{ background:var(--ink); color:#fff; }
+  #filter-free[aria-pressed="true"]{ background:var(--mint-ink); color:#fff; }
+  .filter-btn:focus-visible{ outline:2px solid var(--lav-strong); outline-offset:2px; }
+
+  .item-date{
+    font-size:0.74rem;
+    color:var(--ink-faint);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  .item-progress{
+    height:4px;
+    border-radius:var(--radius-pill);
+    background:var(--line);
+    overflow:hidden;
+  }
+  .item-progress-fill{
+    height:100%;
+    border-radius:var(--radius-pill);
+    transition:width .35s ease;
+  }
+  .fill-cold{ background:var(--rose-strong); }
+  .fill-soon{ background:var(--peach-strong); }
+  .fill-free{ background:var(--mint-strong); }
+
+  .item.checked .item-meta,
+  .item.checked .item-progress{ opacity:.4; }
+
+  .list-summary{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-bottom:14px;
+  }
+  .list-summary:empty{ display:none; }
 
   .item-delete{
     flex:0 0 auto;
@@ -425,14 +593,28 @@
 
   <form class="add-item-form" id="add-item-form">
     <input id="new-item-input" placeholder="Adicionar um desejo..." maxlength="140" autocomplete="off" />
-    <button type="submit">Adicionar</button>
+    <div class="add-row">
+      <div class="price-wrap">
+        <span class="currency">R$</span>
+        <input id="new-item-price" inputmode="decimal" placeholder="valor aproximado" maxlength="14" autocomplete="off" />
+      </div>
+      <button type="submit">Adicionar</button>
+    </div>
   </form>
+
+  <div class="list-summary" id="list-summary"></div>
+  <div class="totals" id="totals"></div>
+
+  <div class="filter-row" id="filter-row" role="group" aria-label="Filtrar itens">
+    <button type="button" class="filter-btn" id="filter-all" aria-pressed="true">Todos</button>
+    <button type="button" class="filter-btn" id="filter-free" aria-pressed="false">Só liberados</button>
+  </div>
 
   <ul class="items" id="items"></ul>
   <div class="empty-state" id="empty-state" hidden>
     <div class="big">☾</div>
-    <div><strong>Essa lista está vazia</strong></div>
-    <p>Adicione o primeiro item que você deseja.</p>
+    <div><strong id="empty-title">Essa lista está vazia</strong></div>
+    <p id="empty-text">Adicione o primeiro item que você deseja.</p>
   </div>
 
   <div class="list-actions-row" id="list-actions-row">
@@ -443,6 +625,21 @@
 <div class="modal-overlay" id="settings-modal" hidden>
   <div class="modal">
     <h2>Configurações</h2>
+
+    <p class="sub">A regra dos 30 dias: um item só fica marcado como <strong>liberado</strong> depois de passar esse tempo esperando na lista.</p>
+
+    <div class="field">
+      <label for="wait-days-input">Dias de espera antes de liberar a compra</label>
+      <input id="wait-days-input" type="number" min="1" max="365" step="1" />
+      <div class="field-hint">Vale para todas as listas. Padrão: 30 dias.</div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="start-clock-btn">Iniciar contagem nos itens sem data</button>
+    </div>
+
+    <hr class="divider">
+
     <p class="sub">Conecte um Gist do GitHub para manter suas listas sincronizadas entre dispositivos. Sem isso, os dados ficam salvos só neste navegador.</p>
 
     <div class="field">
@@ -484,6 +681,7 @@
   var STORAGE_KEY = "wishlist-app-data-v1";
   var SETTINGS_KEY = "wishlist-app-settings-v1";
   var GIST_FILENAME = "meus-desejos.json";
+  var DEFAULT_WAIT_DAYS = 30;
 
   var PALETTE = [
     {bg:"var(--lav-bg)",  ink:"var(--lav-ink)",  strong:"var(--lav-strong)"},
@@ -503,8 +701,29 @@
       lists: [
         { id: uid(), name: "Geral", colorIndex: 0, items: [] }
       ],
-      activeListId: null
+      activeListId: null,
+      waitDays: DEFAULT_WAIT_DAYS
     };
+  }
+
+  // Garante que dados antigos (ou vindos do Gist) tenham os campos novos.
+  // Itens criados antes da regra ficam com addedAt null = "sem data", e
+  // contam como liberados, em vez de reiniciar a espera injustamente.
+  function migrateState(s){
+    if (typeof s.waitDays !== "number" || !isFinite(s.waitDays) || s.waitDays < 1){
+      s.waitDays = DEFAULT_WAIT_DAYS;
+    }
+    s.waitDays = Math.min(365, Math.round(s.waitDays));
+    (s.lists || []).forEach(function(list){
+      list.items = list.items || [];
+      list.items.forEach(function(item){
+        if (!("addedAt" in item)) item.addedAt = null;
+        if (typeof item.price !== "number" || !isFinite(item.price) || item.price < 0){
+          item.price = null;
+        }
+      });
+    });
+    return s;
   }
 
   function loadState(){
@@ -524,7 +743,7 @@
       if (!parsed.activeListId || !parsed.lists.some(function(l){ return l.id === parsed.activeListId; })){
         parsed.activeListId = parsed.lists[0].id;
       }
-      return parsed;
+      return migrateState(parsed);
     }catch(e){
       var s3 = defaultState();
       s3.activeListId = s3.lists[0].id;
@@ -554,6 +773,16 @@
   var addListBtn = document.getElementById("add-list-btn");
   var listNameInput = document.getElementById("list-name-input");
   var listCountEl = document.getElementById("list-count");
+  var listSummaryEl = document.getElementById("list-summary");
+  var totalsEl = document.getElementById("totals");
+  var filterRowEl = document.getElementById("filter-row");
+  var filterAllBtn = document.getElementById("filter-all");
+  var filterFreeBtn = document.getElementById("filter-free");
+  var emptyTitleEl = document.getElementById("empty-title");
+  var emptyTextEl = document.getElementById("empty-text");
+  filterAllBtn.addEventListener("click", function(){ setFilter(false); });
+  filterFreeBtn.addEventListener("click", function(){ setFilter(true); });
+  var newItemPrice = document.getElementById("new-item-price");
   var addItemForm = document.getElementById("add-item-form");
   var newItemInput = document.getElementById("new-item-input");
   var itemsEl = document.getElementById("items");
@@ -567,6 +796,8 @@
   var tokenInput = document.getElementById("token-input");
   var gistInput = document.getElementById("gist-input");
   var saveSettingsBtn = document.getElementById("save-settings-btn");
+  var waitDaysInput = document.getElementById("wait-days-input");
+  var startClockBtn = document.getElementById("start-clock-btn");
   var createGistBtn = document.getElementById("create-gist-btn");
   var settingsStatus = document.getElementById("settings-status");
   var exportBtn = document.getElementById("export-btn");
@@ -578,6 +809,127 @@
 
   function getActiveList(){
     return state.lists.find(function(l){ return l.id === state.activeListId; });
+  }
+
+  // ---------- Regra dos 30 dias ----------
+  // Conta dias de calendário (não múltiplos de 24h), para que um item
+  // adicionado ontem à noite já conte como 1 dia hoje de manhã.
+  function startOfDay(d){
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  }
+
+  function daysSince(iso){
+    var then = new Date(iso);
+    if (isNaN(then.getTime())) return null;
+    return Math.floor((startOfDay(new Date()) - startOfDay(then)) / 86400000);
+  }
+
+  function addDays(iso, n){
+    var d = new Date(iso);
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+
+  function fmtDate(d){
+    try{
+      return d.toLocaleDateString("pt-BR", { day:"2-digit", month:"2-digit", year:"2-digit" });
+    }catch(e){
+      return d.getDate() + "/" + (d.getMonth()+1);
+    }
+  }
+
+  function plural(n, one, many){
+    return n + " " + (Math.abs(n) === 1 ? one : many);
+  }
+
+  // ---------- Valores ----------
+  // Aceita o jeito que a gente digita de verdade: "450", "1.450",
+  // "450,90", "1.450,90", "R$ 450".
+  function parseMoney(raw){
+    if (raw === null || raw === undefined) return null;
+    var s = String(raw).replace(/[^\d.,]/g, "").trim();
+    if (!s) return null;
+
+    if (s.indexOf(",") >= 0){
+      // Vírgula é o separador decimal; pontos são milhares.
+      s = s.replace(/\./g, "").replace(",", ".");
+    } else {
+      // Só pontos: "1.450" é milhar, "450.90" é decimal.
+      var parts = s.split(".");
+      if (parts.length > 1 && parts[parts.length - 1].length === 3) s = parts.join("");
+    }
+
+    var n = parseFloat(s);
+    if (!isFinite(n) || n < 0) return null;
+    return Math.round(n * 100) / 100;
+  }
+
+  function fmtMoney(v){
+    var cents = Math.round(v * 100) % 100 !== 0;
+    try{
+      return v.toLocaleString("pt-BR", {
+        style: "currency", currency: "BRL",
+        minimumFractionDigits: cents ? 2 : 0,
+        maximumFractionDigits: cents ? 2 : 0
+      });
+    }catch(e){
+      return "R$ " + v.toFixed(cents ? 2 : 0);
+    }
+  }
+
+  function askPrice(item){
+    var current = item.price === null ? "" : String(item.price).replace(".", ",");
+    var raw = prompt(
+      'Valor aproximado de "' + item.text + '"\n(deixe vazio para remover)',
+      current
+    );
+    if (raw === null) return;
+    item.price = String(raw).trim() === "" ? null : parseMoney(raw);
+    persistLocal();
+    renderAll();
+    scheduleSync();
+  }
+
+  // Retorna { state, label, dateLine, progress } para um item.
+  function getItemStatus(item){
+    var wait = state.waitDays;
+
+    if (!item.addedAt){
+      return {
+        state: "undated",
+        label: "Liberado",
+        dateLine: "sem data de entrada",
+        progress: 1
+      };
+    }
+
+    var elapsed = daysSince(item.addedAt);
+    if (elapsed === null){
+      return { state:"undated", label:"Liberado", dateLine:"data inválida", progress:1 };
+    }
+
+    var added = new Date(item.addedAt);
+    var freeOn = addDays(item.addedAt, wait);
+    var left = wait - elapsed;
+    var progress = Math.max(0, Math.min(1, elapsed / wait));
+
+    if (left <= 0){
+      return {
+        state: "free",
+        label: elapsed === wait ? "Liberado hoje" : "Liberado",
+        dateLine: "na lista desde " + fmtDate(added),
+        progress: 1
+      };
+    }
+
+    // Último terço da espera vira "quase lá".
+    var st = (progress >= 2/3) ? "soon" : "cold";
+    return {
+      state: st,
+      label: "Faltam " + plural(left, "dia", "dias"),
+      dateLine: "desde " + fmtDate(added) + " · libera " + fmtDate(freeOn),
+      progress: progress
+    };
   }
 
   // ---------- Rendering ----------
@@ -608,20 +960,139 @@
     var done = list.items.filter(function(i){ return i.checked; }).length;
     listCountEl.textContent = total ? (done + " de " + total + " marcados") : "";
     listActionsRow.style.display = state.lists.length > 1 ? "flex" : "none";
+    renderSummary(list);
+    renderTotals(list);
+  }
+
+  function renderSummary(list){
+    listSummaryEl.innerHTML = "";
+    var pending = list.items.filter(function(i){ return !i.checked; });
+    if (!pending.length) return;
+
+    var free = 0, soon = 0, cold = 0;
+    pending.forEach(function(item){
+      var st = getItemStatus(item).state;
+      if (st === "free" || st === "undated") free++;
+      else if (st === "soon") soon++;
+      else cold++;
+    });
+
+    function pill(count, cls, one, many){
+      if (!count) return;
+      var el = document.createElement("span");
+      el.className = "badge wait-" + cls;
+      el.textContent = plural(count, one, many);
+      listSummaryEl.appendChild(el);
+    }
+
+    pill(free, "free", "liberado", "liberados");
+    pill(soon, "soon", "quase liberado", "quase liberados");
+    pill(cold, "cold", "em espera", "em espera");
+  }
+
+  function renderTotals(list){
+    totalsEl.innerHTML = "";
+
+    var waiting = 0, released = 0, bought = 0, priced = 0;
+    list.items.forEach(function(item){
+      if (item.price === null) return;
+      priced++;
+      if (item.checked){ bought += item.price; return; }
+      var st = getItemStatus(item).state;
+      if (st === "cold" || st === "soon") waiting += item.price;
+      else released += item.price;
+    });
+
+    if (!priced) return;
+
+    function tile(label, value, tone){
+      var box = document.createElement("div");
+      box.className = "total-tile";
+      var l = document.createElement("span");
+      l.className = "total-label";
+      l.textContent = label;
+      var v = document.createElement("span");
+      v.className = "total-value " + tone;
+      v.textContent = fmtMoney(value);
+      box.appendChild(l);
+      box.appendChild(v);
+      totalsEl.appendChild(box);
+    }
+
+    tile("Em espera", waiting, "tone-cold");
+    tile("Liberado", released, "tone-free");
+    tile("Já comprei", bought, "tone-done");
+  }
+
+  // ---------- Filtro "só liberados" ----------
+  // Preferência de visualização deste aparelho; não vai para o Gist.
+  var FILTER_KEY = "wishlist-app-filter-v1";
+  var filterFreeOnly = false;
+  try{ filterFreeOnly = localStorage.getItem(FILTER_KEY) === "free"; }catch(e){}
+
+  function isReleased(item){
+    if (item.checked) return false;
+    var st = getItemStatus(item).state;
+    return st === "free" || st === "undated";
+  }
+
+  function setFilter(freeOnly){
+    filterFreeOnly = freeOnly;
+    try{ localStorage.setItem(FILTER_KEY, freeOnly ? "free" : "all"); }catch(e){}
+    renderAll();
+  }
+
+  function renderFilter(list){
+    var hasItems = list && list.items.length > 0;
+    filterRowEl.hidden = !hasItems;
+    if (!hasItems) return;
+    var n = list.items.filter(isReleased).length;
+    filterFreeBtn.textContent = "Só liberados (" + n + ")";
+    filterAllBtn.setAttribute("aria-pressed", filterFreeOnly ? "false" : "true");
+    filterFreeBtn.setAttribute("aria-pressed", filterFreeOnly ? "true" : "false");
+  }
+
+  function showEmpty(title, text){
+    emptyTitleEl.textContent = title;
+    emptyTextEl.textContent = text;
+    emptyStateEl.hidden = false;
   }
 
   function renderItems(){
     var list = getActiveList();
     itemsEl.innerHTML = "";
+    renderFilter(list);
+
     if (!list || !list.items.length){
-      emptyStateEl.hidden = false;
+      showEmpty("Essa lista está vazia", "Adicione o primeiro item que você deseja.");
+      return;
+    }
+
+    var visible = filterFreeOnly ? list.items.filter(isReleased) : list.items;
+
+    if (!visible.length){
+      // Diz quando chega o próximo, em vez de só "nada aqui".
+      var next = null;
+      list.items.forEach(function(item){
+        if (item.checked || !item.addedAt) return;
+        var left = state.waitDays - daysSince(item.addedAt);
+        if (left > 0 && (!next || left < next.left)) next = { left: left, text: item.text };
+      });
+      showEmpty(
+        "Nenhum item liberado ainda",
+        next
+          ? "O próximo é “" + next.text + "”, em " + plural(next.left, "dia", "dias") + "."
+          : "Todos os itens desta lista já foram marcados."
+      );
       return;
     }
     emptyStateEl.hidden = true;
 
-    list.items.forEach(function(item){
+    visible.forEach(function(item){
       var li = document.createElement("li");
       li.className = "item" + (item.checked ? " checked" : "");
+
+      var status = getItemStatus(item);
 
       var check = document.createElement("button");
       check.className = "item-check";
@@ -629,15 +1100,61 @@
       check.setAttribute("aria-checked", item.checked ? "true" : "false");
       check.innerHTML = item.checked ? "&#10003;" : "";
       check.addEventListener("click", function(){
+        // Marcar um item que ainda não cumpriu a espera pede confirmação.
+        if (!item.checked && (status.state === "cold" || status.state === "soon")){
+          var ok = confirm(
+            'Esse item ainda está em espera — ' + status.label.toLowerCase() + '.\n\n' +
+            'Marcar mesmo assim?'
+          );
+          if (!ok) return;
+        }
         item.checked = !item.checked;
         persistLocal();
         renderAll();
         scheduleSync();
       });
 
+      var main = document.createElement("div");
+      main.className = "item-main";
+
       var text = document.createElement("span");
       text.className = "item-text";
       text.textContent = item.text;
+
+      var meta = document.createElement("div");
+      meta.className = "item-meta";
+
+      var badge = document.createElement("span");
+      badge.className = "badge wait-" + status.state;
+      badge.textContent = status.label;
+
+      var priceBtn = document.createElement("button");
+      priceBtn.type = "button";
+      priceBtn.className = "item-price" + (item.price === null ? " empty" : "");
+      priceBtn.textContent = item.price === null ? "+ valor" : fmtMoney(item.price);
+      priceBtn.title = "Editar valor aproximado";
+      priceBtn.addEventListener("click", function(){ askPrice(item); });
+
+      var dateEl = document.createElement("span");
+      dateEl.className = "item-date";
+      dateEl.textContent = status.dateLine;
+
+      meta.appendChild(badge);
+      meta.appendChild(priceBtn);
+      meta.appendChild(dateEl);
+
+      main.appendChild(text);
+      main.appendChild(meta);
+
+      if (status.state === "cold" || status.state === "soon"){
+        var bar = document.createElement("div");
+        bar.className = "item-progress";
+        var fill = document.createElement("div");
+        fill.className = "item-progress-fill fill-" + status.state;
+        fill.style.width = Math.round(status.progress * 100) + "%";
+        bar.appendChild(fill);
+        main.appendChild(bar);
+      }
 
       var del = document.createElement("button");
       del.className = "item-delete";
@@ -651,7 +1168,7 @@
       });
 
       li.appendChild(check);
-      li.appendChild(text);
+      li.appendChild(main);
       li.appendChild(del);
       itemsEl.appendChild(li);
     });
@@ -711,8 +1228,15 @@
     if (!val) return;
     var list = getActiveList();
     if (!list) return;
-    list.items.push({ id: uid(), text: val, checked: false });
+    list.items.push({
+      id: uid(),
+      text: val,
+      checked: false,
+      addedAt: new Date().toISOString(),
+      price: parseMoney(newItemPrice.value)
+    });
     newItemInput.value = "";
+    newItemPrice.value = "";
     persistLocal();
     renderAll();
     newItemInput.focus();
@@ -723,10 +1247,49 @@
   function openSettings(){
     tokenInput.value = settings.token || "";
     gistInput.value = settings.gistId || "";
+    waitDaysInput.value = state.waitDays;
+    startClockBtn.hidden = countUndated() === 0;
     settingsStatus.textContent = "";
     settingsStatus.className = "status-line";
     settingsModal.hidden = false;
   }
+
+  function countUndated(){
+    return state.lists.reduce(function(acc, l){
+      return acc + l.items.filter(function(i){ return !i.addedAt; }).length;
+    }, 0);
+  }
+
+  waitDaysInput.addEventListener("change", function(){
+    var v = parseInt(waitDaysInput.value, 10);
+    if (!isFinite(v) || v < 1) v = DEFAULT_WAIT_DAYS;
+    v = Math.min(365, v);
+    waitDaysInput.value = v;
+    state.waitDays = v;
+    persistLocal();
+    renderAll();
+    scheduleSync();
+  });
+
+  startClockBtn.addEventListener("click", function(){
+    var n = countUndated();
+    if (!n) return;
+    var ok = confirm(
+      "Iniciar a contagem de " + state.waitDays + " dias a partir de hoje em " +
+      plural(n, "item sem data", "itens sem data") + "?"
+    );
+    if (!ok) return;
+    var now = new Date().toISOString();
+    state.lists.forEach(function(l){
+      l.items.forEach(function(i){ if (!i.addedAt) i.addedAt = now; });
+    });
+    persistLocal();
+    renderAll();
+    scheduleSync();
+    startClockBtn.hidden = true;
+    settingsStatus.textContent = "Contagem iniciada em " + plural(n, "item", "itens") + ".";
+    settingsStatus.className = "status-line ok";
+  });
   function closeSettings(){ settingsModal.hidden = true; }
 
   settingsBtn.addEventListener("click", openSettings);
@@ -815,7 +1378,7 @@
       try{
         var parsed = JSON.parse(reader.result);
         if (!parsed.lists || !parsed.lists.length) throw new Error("Formato inválido");
-        state = parsed;
+        state = migrateState(parsed);
         if (!state.activeListId || !state.lists.some(function(l){ return l.id === state.activeListId; })){
           state.activeListId = state.lists[0].id;
         }
@@ -885,7 +1448,7 @@
         if (file && file.content){
           var parsed = JSON.parse(file.content);
           if (parsed.lists && parsed.lists.length){
-            state = parsed;
+            state = migrateState(parsed);
             if (!state.activeListId || !state.lists.some(function(l){ return l.id === state.activeListId; })){
               state.activeListId = state.lists[0].id;
             }
